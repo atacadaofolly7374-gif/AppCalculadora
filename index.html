@@ -1,0 +1,659 @@
+Aqui está uma calculadora profissional com efeitos visuais aprimorados e animações elegantes:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Calculadora Nexus | Profissional</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Camada de fundo com gradiente animado e partículas */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: linear-gradient(125deg, #0a1128, #0a1f1a, #0c1a2e, #0a0f1f);
+      background-size: 300% 300%;
+      animation: gradientFlow 14s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Grade de linhas futuristas */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 170, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 170, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: gridPulse 8s infinite alternate;
+    }
+
+    @keyframes gridPulse {
+      0% { opacity: 0.3; background-size: 42px 42px; }
+      100% { opacity: 0.8; background-size: 38px 38px; }
+    }
+
+    /* Partículas flutuantes */
+    .particle {
+      position: absolute;
+      background: rgba(0, 255, 170, 0.4);
+      border-radius: 50%;
+      filter: blur(3px);
+      pointer-events: none;
+      z-index: 1;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.3; }
+      100% {
+        transform: translateY(-20vh) translateX(40px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Círculos de brilho pulsantes */
+    .glow-orb {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 255, 170, 0.15), transparent 70%);
+      filter: blur(40px);
+      animation: orbMove 20s infinite alternate;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes orbMove {
+      0% { transform: translate(10%, 10%) scale(1); opacity: 0.5; }
+      100% { transform: translate(70%, 60%) scale(1.5); opacity: 0.8; }
+    }
+
+    .orb2 {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(0, 180, 255, 0.08), transparent);
+      animation: orbMove2 18s infinite alternate;
+    }
+
+    @keyframes orbMove2 {
+      0% { transform: translate(80%, 20%) scale(0.8); }
+      100% { transform: translate(10%, 70%) scale(1.6); }
+    }
+
+    /* Container principal - efeito vidro premium */
+    .app {
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+      border-radius: 48px;
+      background: rgba(6, 12, 20, 0.65);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(0, 255, 170, 0.25);
+      position: relative;
+      z-index: 10;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .app:hover {
+      box-shadow: 0 35px 55px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Topo com título e relógio */
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .titulo {
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, #00ffaa);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(0, 255, 170, 0.3);
+    }
+
+    .badge {
+      font-size: 12px;
+      background: rgba(0, 255, 170, 0.15);
+      padding: 4px 12px;
+      border-radius: 40px;
+      color: #00ffaa;
+      margin-left: 10px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .relogio {
+      padding: 8px 18px;
+      border-radius: 40px;
+      background: rgba(0, 20, 15, 0.7);
+      color: #00ffcc;
+      font-weight: 600;
+      font-size: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 2px;
+      box-shadow: 0 0 12px rgba(0, 255, 170, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 255, 170, 0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Tela de display */
+    .tela {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 32px;
+      padding: 22px 20px;
+      margin-bottom: 28px;
+      background: rgba(0, 8, 6, 0.7);
+      border: 1px solid rgba(0, 255, 170, 0.35);
+      box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 170, 0.1);
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+    }
+
+    .historico {
+      min-height: 28px;
+      text-align: right;
+      color: rgba(0, 255, 170, 0.7);
+      font-size: 15px;
+      font-weight: 500;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      letter-spacing: 0.3px;
+    }
+
+    .resultado {
+      text-align: right;
+      color: #eef5ff;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-shadow: 0 0 12px rgba(0, 255, 170, 0.4);
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      transition: 0.1s;
+    }
+
+    /* Grade de botões - layout profissional */
+    .botoes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    button {
+      height: 72px;
+      border: none;
+      border-radius: 28px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(20, 30, 40, 0.65);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.12s linear;
+      letter-spacing: 1px;
+    }
+
+    button:active {
+      transform: scale(0.94);
+      background: rgba(0, 255, 170, 0.2);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Botões de operador */
+    .operador {
+      background: linear-gradient(145deg, #008a5e, #005a3e);
+      box-shadow: 0 4px 12px rgba(0, 200, 120, 0.2);
+      color: white;
+      font-weight: 700;
+    }
+
+    .operador:active {
+      background: #00aa77;
+    }
+
+    /* Botão limpar */
+    .limpar {
+      background: linear-gradient(145deg, #e63946, #9b1d2c);
+      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25);
+    }
+
+    /* Botão especial (backspace, %) */
+    .especial {
+      background: rgba(45, 55, 70, 0.8);
+      backdrop-filter: blur(8px);
+      color: #ccf7e6;
+    }
+
+    /* Botão igual destaque */
+    .igual {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #00d68f, #008a5e);
+      color: #02190f;
+      font-size: 32px;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(0, 255, 170, 0.5);
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+
+    .rodape {
+      margin-top: 24px;
+      text-align: center;
+      color: rgba(200, 220, 210, 0.55);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+    }
+
+    /* Scrollbar personalizada no resultado */
+    .resultado::-webkit-scrollbar {
+      height: 4px;
+      background: transparent;
+    }
+
+    .resultado::-webkit-scrollbar-thumb {
+      background: #00ffaa55;
+      border-radius: 10px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 500px) {
+      .app { padding: 18px; border-radius: 36px; }
+      button { height: 65px; font-size: 22px; border-radius: 24px; gap: 12px; }
+      .resultado { font-size: 42px; }
+      .titulo { font-size: 18px; }
+      .relogio { font-size: 16px; padding: 6px 14px; }
+    }
+
+    @media (max-width: 420px) {
+      button { height: 58px; font-size: 20px; }
+      .botoes { gap: 10px; }
+      .resultado { font-size: 38px; }
+    }
+
+    /* Efeito de foco / toque */
+    button:focus-visible {
+      outline: 2px solid #00ffaa;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="glow-orb" style="top: -100px; left: -100px;"></div>
+  <div class="glow-orb orb2" style="bottom: -150px; right: -100px;"></div>
+  
+  <!-- Partículas geradas dinamicamente via JS -->
+  <div id="particles-container"></div>
+
+  <main class="app">
+    <div class="topo">
+      <div style="display: flex; align-items: baseline; gap: 10px;">
+        <span class="titulo">NEXUS</span>
+        <span class="badge">PRO</span>
+      </div>
+      <div class="relogio" id="relogio">--:--:--</div>
+    </div>
+
+    <section class="tela">
+      <div class="historico" id="historico"></div>
+      <div class="resultado" id="resultado">0</div>
+    </section>
+
+    <section class="botoes">
+      <button class="limpar" id="btnClear" aria-label="Limpar tudo">AC</button>
+      <button class="especial" id="btnBack" aria-label="Apagar">⌫</button>
+      <button class="especial" id="btnPercent" aria-label="Porcentagem">%</button>
+      <button class="operador" id="btnDivide" aria-label="Dividir">÷</button>
+
+      <button id="btn7">7</button>
+      <button id="btn8">8</button>
+      <button id="btn9">9</button>
+      <button class="operador" id="btnMultiply" aria-label="Multiplicar">×</button>
+
+      <button id="btn4">4</button>
+      <button id="btn5">5</button>
+      <button id="btn6">6</button>
+      <button class="operador" id="btnMinus" aria-label="Subtrair">−</button>
+
+      <button id="btn1">1</button>
+      <button id="btn2">2</button>
+      <button id="btn3">3</button>
+      <button class="operador" id="btnPlus" aria-label="Adicionar">+</button>
+
+      <button class="zero" id="btn0">0</button>
+      <button id="btnDot">.</button>
+      <button class="igual" id="btnEqual">=</button>
+    </section>
+
+    <div class="rodape">CRYPTO • DYNAMIC • GLASS UI</div>
+  </main>
+
+  <script>
+    // --- Elementos DOM ---
+    const resultadoEl = document.getElementById('resultado');
+    const historicoEl = document.getElementById('historico');
+    const relogioEl = document.getElementById('relogio');
+    
+    // Estado da calculadora
+    let expressao = '';         // expressão atual
+    let ultimoResultado = '';   // usado para controle de overflow
+    let erroFlag = false;
+
+    // Atualiza display principal
+    function atualizarTela() {
+      if (erroFlag) {
+        resultadoEl.textContent = 'ERROR';
+        return;
+      }
+      if (expressao === '') {
+        resultadoEl.textContent = '0';
+      } else {
+        resultadoEl.textContent = expressao;
+      }
+      // scroll automático para números longos
+      resultadoEl.scrollLeft = resultadoEl.scrollWidth;
+    }
+
+    // Adiciona valor (número, operador, ponto)
+    function adicionar(valor) {
+      if (erroFlag) {
+        limparTudo();
+      }
+      
+      const ultimoChar = expressao.slice(-1);
+      const operadores = ['+', '-', '*', '/', '%'];
+      
+      // Evita operadores duplicados consecutivos
+      if (operadores.includes(valor) && operadores.includes(ultimoChar)) {
+        expressao = expressao.slice(0, -1) + valor;
+      } 
+      // Evita múltiplos pontos no mesmo número (lógica simples)
+      else if (valor === '.') {
+        const partes = expressao.split(/[\+\-\*\/%]/);
+        const ultimoNumero = partes[partes.length - 1];
+        if (ultimoNumero.includes('.')) {
+          return; // já tem ponto
+        }
+        expressao += valor;
+      }
+      else {
+        expressao += valor;
+      }
+      
+      erroFlag = false;
+      atualizarTela();
+    }
+
+    function limparTudo() {
+      expressao = '';
+      historicoEl.textContent = '';
+      erroFlag = false;
+      atualizarTela();
+    }
+
+    function apagar() {
+      if (erroFlag) {
+        limparTudo();
+        return;
+      }
+      expressao = expressao.slice(0, -1);
+      atualizarTela();
+    }
+
+    // Substitui símbolos da UI para cálculo real
+    function calcular() {
+      if (erroFlag) {
+        limparTudo();
+        return;
+      }
+      if (!expressao || expressao === '') return;
+      
+      try {
+        // Guardar expressão original para histórico
+        let exprOriginal = expressao;
+        // Prepara expressão para eval: trocar símbolos visuais por operadores JS
+        let exprCalc = expressao.replace(/×/g, '*').replace(/÷/g, '/').replace(/%/g, '/100');
+        
+        // Prevenir divisão por zero e segurança básica
+        if (exprCalc.includes('/0') && !exprCalc.includes('/0.')) {
+          throw new Error('Divisão por zero');
+        }
+        
+        // Função segura de cálculo (sem eval? mas Function é aceitável)
+        let resultado = Function('"use strict";return (' + exprCalc + ')')();
+        
+        if (!Number.isFinite(resultado)) throw new Error('Operação inválida');
+        
+        // Formata resultado: remove decimais desnecessários
+        let resultadoFinal = Number.isInteger(resultado) ? resultado : Number(resultado.toFixed(10));
+        // Remove trailing zeros desnecessários
+        if (typeof resultadoFinal === 'number') {
+          resultadoFinal = parseFloat(resultadoFinal.toString());
+        }
+        
+        // Atualiza histórico com operadores visuais
+        let historicoDisplay = exprOriginal.replace(/\*/g, '×').replace(/\//g, '÷');
+        historicoEl.textContent = historicoDisplay + ' =';
+        
+        // Define nova expressão como resultado
+        expressao = String(resultadoFinal);
+        erroFlag = false;
+        atualizarTela();
+      } catch (error) {
+        resultadoEl.textContent = 'ERRO';
+        historicoEl.textContent = 'operação inválida';
+        erroFlag = true;
+        expressao = '';
+        setTimeout(() => {
+          if (erroFlag) {
+            limparTudo();
+          }
+        }, 1200);
+      }
+    }
+
+    // --- Relógio Digital Avançado com milissegundos opcional? formato HH:MM:SS
+    function atualizarRelogio() {
+      const agora = new Date();
+      const horas = String(agora.getHours()).padStart(2, '0');
+      const minutos = String(agora.getMinutes()).padStart(2, '0');
+      const segundos = String(agora.getSeconds()).padStart(2, '0');
+      relogioEl.textContent = `${horas}:${minutos}:${segundos}`;
+    }
+    
+    // Criar partículas elegantes dinamicamente
+    function criarParticulas() {
+      const container = document.getElementById('particles-container');
+      if (!container) return;
+      const numParticles = 28;
+      for (let i = 0; i < numParticles; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 8 + 3;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = Math.random() * 8 + 6 + 's';
+        particle.style.animationDelay = Math.random() * 10 + 's';
+        particle.style.opacity = Math.random() * 0.5 + 0.2;
+        particle.style.background = `radial-gradient(circle, rgba(0, 255, 170, 0.7), rgba(0, 180, 140, 0.2))`;
+        container.appendChild(particle);
+      }
+    }
+    
+    // Vinculação de eventos (evita onclick inline, mas mantém compatibilidade e segurança)
+    function bindButtons() {
+      const mapeamento = [
+        { id: 'btnClear', action: limparTudo },
+        { id: 'btnBack', action: apagar },
+        { id: 'btnPercent', action: () => adicionar('%') },
+        { id: 'btnDivide', action: () => adicionar('/') },
+        { id: 'btn7', action: () => adicionar('7') },
+        { id: 'btn8', action: () => adicionar('8') },
+        { id: 'btn9', action: () => adicionar('9') },
+        { id: 'btnMultiply', action: () => adicionar('*') },
+        { id: 'btn4', action: () => adicionar('4') },
+        { id: 'btn5', action: () => adicionar('5') },
+        { id: 'btn6', action: () => adicionar('6') },
+        { id: 'btnMinus', action: () => adicionar('-') },
+        { id: 'btn1', action: () => adicionar('1') },
+        { id: 'btn2', action: () => adicionar('2') },
+        { id: 'btn3', action: () => adicionar('3') },
+        { id: 'btnPlus', action: () => adicionar('+') },
+        { id: 'btn0', action: () => adicionar('0') },
+        { id: 'btnDot', action: () => adicionar('.') },
+        { id: 'btnEqual', action: calcular }
+      ];
+      
+      mapeamento.forEach(item => {
+        const btn = document.getElementById(item.id);
+        if (btn) {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            item.action();
+          });
+        }
+      });
+    }
+    
+    // Teclado suporte profissional
+    function suporteTeclado() {
+      document.addEventListener('keydown', (e) => {
+        const tecla = e.key;
+        // Números e operadores básicos
+        if (/^[0-9]$/.test(tecla)) adicionar(tecla);
+        if (tecla === '.') adicionar('.');
+        if (tecla === '+') adicionar('+');
+        if (tecla === '-') adicionar('-');
+        if (tecla === '*') adicionar('*');
+        if (tecla === '/') adicionar('/');
+        if (tecla === '%') adicionar('%');
+        if (tecla === 'Enter') { e.preventDefault(); calcular(); }
+        if (tecla === 'Backspace') { e.preventDefault(); apagar(); }
+        if (tecla === 'Escape') { limparTudo(); }
+        if (tecla === 'Delete') { limparTudo(); }
+      });
+    }
+    
+    // Micro-interações: feedback visual no hover e toque
+    function adicionarEfeitosHover() {
+      const botoes = document.querySelectorAll('button');
+      botoes.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+          btn.style.transition = 'all 0.1s';
+        });
+        btn.addEventListener('touchstart', () => {
+          btn.style.transform = 'scale(0.94)';
+        });
+        btn.addEventListener('touchend', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+    
+    // Animação de entrada sutil
+    function animacaoInicial() {
+      const appCard = document.querySelector('.app');
+      if (appCard) {
+        appCard.style.opacity = '0';
+        appCard.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          appCard.style.transition = 'opacity 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.4s ease';
+          appCard.style.opacity = '1';
+          appCard.style.transform = 'translateY(0)';
+        }, 50);
+      }
+    }
+    
+    // Adicionar estilo extra para container de partículas
+    const styleParticleContainer = document.createElement('style');
+    styleParticleContainer.textContent = `
+      #particles-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+        overflow: hidden;
+      }
+    `;
+    document.head.appendChild(styleParticleContainer);
+    
+    // Inicialização completa
+    function init() {
+      criarParticulas();
+      bindButtons();
+      suporteTeclado();
+      adicionarEfeitosHover();
+      atualizarRelogio();
+      setInterval(atualizarRelogio, 1000);
+      animacaoInicial();
+      // Reset inicial seguro
+      limparTudo();
+    }
+    
+    init();
+  </script>
+</body>
+</html>
+```
